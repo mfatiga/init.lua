@@ -1,14 +1,12 @@
 return {
   'rmagatti/auto-session',
   cmd = {
-    "SessionRestore",
-    "SessionSave",
-    "SessionSearch"
+    "AutoSession",
   },
   keys = {
-    { '<leader>ww', '<cmd>SessionRestore<CR>', desc = 'Restore session' },
-    { '<leader>wp', '<cmd>SessionSave<CR>', desc = 'Persist session' },
-    { '<leader>wf', '<cmd>SessionSearch<CR>', desc = 'Search sessions' },
+    { '<leader>ww', '<cmd>AutoSession restore<CR>', desc = 'Restore session' },
+    { '<leader>wp', '<cmd>AutoSession save<CR>', desc = 'Persist session' },
+    { '<leader>wf', '<cmd>AutoSession search<CR>', desc = 'Search sessions' },
   },
   opts = {
     auto_create = false,
