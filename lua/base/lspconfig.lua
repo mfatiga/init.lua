@@ -34,7 +34,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
     kmap('n', 'K', vim.lsp.buf.hover, 'Hover')
     kmap('n', 'gK', vim.lsp.buf.signature_help, 'Signature Documentation')
-    kmap('i', '<C-k>', vim.lsp.buf.signature_help, 'Signature Documentation')
+    kmap('i', '<C-k>', function()
+      require('blink.cmp').show_signature()
+    end, 'Signature Documentation')
 
     kmap('n', '<leader>D', vim.lsp.buf.type_definition, 'Type Definition')
     kmap('n', '<leader>ds', require('telescope.builtin').lsp_document_symbols, 'Document Symbols')
