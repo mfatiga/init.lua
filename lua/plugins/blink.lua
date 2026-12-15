@@ -3,7 +3,7 @@ return {
   lazy = false, -- lazy loading handled internally
   -- optional: provides snippets for the snippet source
   dependencies = 'rafamadriz/friendly-snippets',
-  version = 'v0.*',
+  version = '1.*', -- Latest stable; upstream's main branch is the v2 development rewrite.
   opts = {
     keymap = {
       preset = 'none',
@@ -94,11 +94,5 @@ return {
       },
     },
 
-    appearance = {
-      -- Sets the fallback highlight groups to nvim-cmp's highlight groups
-      -- Useful for when your theme doesn't support blink.cmp
-      -- Will be removed in a future release
-      use_nvim_cmp_as_default = true,
-    },
   },
 }

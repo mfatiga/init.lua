@@ -23,7 +23,7 @@ local function mini_files_open_parent(reveal_cwd, use_latest, cwd_fallback)
 end
 
 return {
-  'echasnovski/mini.files',
+  'nvim-mini/mini.files',
   version = false,
   opts = {
     -- Use `''` (empty string) to not create one.

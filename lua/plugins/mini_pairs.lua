@@ -38,7 +38,7 @@ local function configure_mini_pairs(opts)
 end
 
 return {
-  "echasnovski/mini.pairs",
+  "nvim-mini/mini.pairs",
   version = false,
   event = "VeryLazy",
   opts = {

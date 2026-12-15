@@ -1,28 +1,19 @@
-vim.api.nvim_create_autocmd("RecordingEnter", {
-  callback = function()
-    require("lualine").refresh({ place = { "statusline" }, })
-  end,
-})
-
-vim.api.nvim_create_autocmd("RecordingLeave", {
-  callback = function()
-    local timer = vim.uv.new_timer()
-    timer:start(
-      50,
-      0,
-      vim.schedule_wrap(function()
-        require("lualine").refresh({ place = { "statusline" }, })
-      end)
-    )
-  end,
-})
-
 return {
   -- LuaLine
   'nvim-lualine/lualine.nvim',
   config = function ()
     local lualine = require('lualine')
     local lazy_status = require('lazy.status')
+    local group = vim.api.nvim_create_augroup('LeetVimRecording', { clear = true })
+    vim.api.nvim_create_autocmd({ 'RecordingEnter', 'RecordingLeave' }, {
+      group = group,
+      callback = function()
+        -- Refresh after the recording state has changed; defer_fn closes its timer.
+        vim.defer_fn(function()
+          lualine.refresh({ place = { 'statusline' } })
+        end, 50)
+      end,
+    })
 
     lualine.setup({
       options = {

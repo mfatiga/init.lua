@@ -10,8 +10,8 @@ vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = tr
 vim.keymap.set('n', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 
 -- Move selected lines up/down - auto-indent
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = 'Move selected lines UP' })
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = 'Move selected lines DOWN' })
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = 'Move selected lines DOWN' })
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = 'Move selected lines UP' })
 
 -- Paste overwrite selected
 vim.keymap.set("x", "<leader>p", [["_dP]], { desc = 'Paste-overwrite selected' })

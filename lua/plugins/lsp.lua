@@ -1,23 +1,18 @@
 return {
   {
-    'neovim/nvim-lspconfig',
+    'mason-org/mason-lspconfig.nvim',
+    lazy = false,
     dependencies = {
-      -- LSP installer
-      { 'williamboman/mason.nvim' },
-      { 'williamboman/mason-lspconfig.nvim' },
-      -- Require autocomplete to extend capabilities
-      { 'saghen/blink.cmp' },
+      { 'mason-org/mason.nvim', opts = {} },
+      'neovim/nvim-lspconfig',
+      -- Blink registers capabilities through vim.lsp.config('*', ...).
+      'saghen/blink.cmp',
     },
-    config = function()
-      -- Initialize mason and auto-install
-      require('mason').setup()
-      local mason_lspconfig = require('mason-lspconfig')
-      mason_lspconfig.setup {
-        ensure_installed = LeetVim.language_servers,
-        automatic_installation = true,
-        automatic_enable = true
-      }
-    end
+    opts = {
+      ensure_installed = LeetVim.language_servers,
+      -- Keep the retired Next LS disabled if it is still installed in Mason.
+      automatic_enable = { exclude = { 'nextls' } },
+    }
   },
 
   -- nvim dev
@@ -28,9 +23,8 @@ return {
       library = {
         -- See the configuration section for more details
         -- Load luvit types when the `vim.uv` word is found
-        { path = "luvit-meta/library", words = { "vim%.uv" } },
+        { path = "${3rd}/luv/library", words = { "vim%.uv" } },
       },
     },
   },
-  { "Bilal2453/luvit-meta", lazy = true },
 }

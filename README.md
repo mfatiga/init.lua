@@ -2,12 +2,40 @@
 
 ![Lua autocomplete](screens/screen1.png)
 
-Clone into `.config/nvim` and start NeoVim.
+Clone into `.config/nvim` and start Neovim.
 Dependencies:
- - fzf
- - fd
- - luarocks
- - lazygit
+ - Neovim 0.12+
+ - tree-sitter CLI 0.26.1+ (system package, not npm)
+ - a C compiler, make, curl, tar, and git
+ - ripgrep and fd for Telescope
+ - lazygit for the Git UI
+ - the `droast` executable if using Dockerfile linting
+
+## Current setup and maintenance
+
+ - Tree-sitter uses the rewritten `main` branch, loaded eagerly as upstream requires.
+   Parsers/queries live in `stdpath('data')/site`; native `vim.treesitter.start()` enables
+   highlighting. Missing supported parsers are installed on filetype detection.
+ - LSP uses Neovim's `vim.lsp.config` / `vim.lsp.enable` APIs through Mason.
+   Put server overrides in [after/lsp/](after/lsp/) so they take precedence over plugin defaults.
+ - Expert replaces the deprecated Next LS for Elixir. Haskell support is not configured.
+ - Blink follows stable `1.*` releases; its `main` branch is the breaking v2 development line.
+ - ZLS follows the latest Mason release. Keep the system Zig release series matched to ZLS;
+   the current ZLS 0.17 requires Zig 0.17.
+ - `:Lazy update` updates plugins and [lazy-lock.json](lazy-lock.json).
+   `:TSUpdate` updates installed parsers (also run by the Tree-sitter plugin's update hook).
+ - `:MasonUpdate` refreshes the package registry, **not** installed server binaries.
+   Use `:Mason` and `u` / `U` for individual / all server updates; update Zig alongside ZLS.
+ - Run `:checkhealth` after updates. Missing optional runtimes and Markdown LaTeX tools
+   do not affect normal Markdown highlighting or rendering.
+ - Markdown rendering stays off until `<Space>mt`; session restoration is manual from
+   the welcome screen or `<Space>ww`. Save sessions with `<Space>wp`.
+
+Upstream guidance:
+[Tree-sitter](https://github.com/nvim-treesitter/nvim-treesitter/tree/main),
+[LSP configuration](https://github.com/neovim/nvim-lspconfig#configuration),
+[Mason integration](https://github.com/mason-org/mason-lspconfig.nvim#installation--usage),
+[Blink installation](https://cmp.saghen.dev/installation).
 
 Features:
  - lazy for plugin management
@@ -21,9 +49,8 @@ Features:
 
 
 ## TODO
- - replace alpha.nvim with [echasnovski/mini.starter](https://github.com/echasnovski/mini.starter)
- - integrate [echasnovski/mini.surround](https://github.com/echasnovski/mini.surround)
- - integrate [Vigemus/iron.nvim](https://github.com/Vigemus/iron.nvim)
+ - replace alpha.nvim with [nvim-mini/mini.starter](https://github.com/nvim-mini/mini.starter)
+ - integrate [nvim-mini/mini.surround](https://github.com/nvim-mini/mini.surround)
  - config hints:
    - [lazyvim.org](https://www.lazyvim.org/)
    - [pwnwriter/pwnvim](https://github.com/pwnwriter/pwnvim)
@@ -109,7 +136,7 @@ Default textobject is activated for identifiers from digits (0, ..., 9), punctua
 | n    | `<Space>zz`  | Zen-Mode                                        |
 | n    | `<Space>?`   | Buffer Keymaps                                  |
 | n    | `<Space>xx`  | LUA execute line                                |
-| v    | `<Space>x`   | LUA execute selected                            |
+| v    | `<Space>xx`  | LUA execute selected                            |
 
 
 ### Movement
@@ -173,8 +200,8 @@ Default textobject is activated for identifiers from digits (0, ..., 9), punctua
 
 | Keys           | Description                |
 | -------------- | -------------------------- |
-| `<Ctrl-d>`     | Scroll docs up             |
-| `<Ctrl-f>`     | Scroll docs down           |
+| `<Ctrl-d>`     | Scroll docs down           |
+| `<Ctrl-f>`     | Scroll docs up             |
 | `<Ctrl-Space>` | Show autocomplete dialog   |
 | `<Ctrl-e>`     | Close autocomplete dialog  |
 | `<Enter>`      | Accept autocomplete        |
@@ -186,8 +213,8 @@ Default textobject is activated for identifiers from digits (0, ..., 9), punctua
 
 | Mode | Keys       | Description              |
 | ---- | ---------- | ------------------------ |
-| n    | `<Space>q` | Open diagnostic details  |
-| n    | `<Space>e` | Open diagnostics loclist |
+| n    | `<Space>e` | Open diagnostic details  |
+| n    | `<Space>q` | Open diagnostics loclist |
 | n    | `[d`       | Diagnostic goto prev     |
 | n    | `]d`       | Diagnostic goto next     |
 
@@ -255,4 +282,4 @@ Default textobject is activated for identifiers from digits (0, ..., 9), punctua
 
 | Mode | Keys | Description             |
 | ---- | ---- | ----------------------- |
-| n    | `mt` | Markdown preview toggle |
+| n    | `<Space>mt` | Markdown preview toggle |

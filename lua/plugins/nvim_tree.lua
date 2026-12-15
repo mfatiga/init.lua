@@ -17,6 +17,7 @@ return {
     { "<leader>ft", "<cmd>NvimTreeToggle<CR>", desc = 'Tree toggle' },
   },
   opts = {
+    hijack_netrw = false, -- netrw is already disabled in base.settings.
     view = {
       width = 40
     },

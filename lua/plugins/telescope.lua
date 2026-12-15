@@ -1,7 +1,9 @@
 return {
   'nvim-telescope/telescope.nvim',
-  branch = '0.1.x',
+  version = '*', -- Follow current stable releases rather than the old 0.1 branch.
   dependencies = {
+    'nvim-lua/plenary.nvim',
+    'folke/trouble.nvim',
     {
       'nvim-telescope/telescope-fzf-native.nvim',
       build = 'make',
